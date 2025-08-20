@@ -1,0 +1,72 @@
+Notes and steps 
+
+1. create pojo class - Done 
+2. Create and build service, repo controller classes. 
+Have the service as abstract class and have a seperate implementation for it - Done
+3. Connect vue.js front end - done 
+4. Refactor basic vue project to remove alot of the fluff with the basic OOTB - Done
+5. Build two pages. 
+1 homepage/dashboard with where our money is going - Done
+2 add expense page form - done 
+
+
+7. Add authentication ?
+
+Basic get using fetch api 
+ console.log(fetch('https://pokeapi.co/api/v2/pokemon/ditto')
+.then(res=>res.json())
+.then(data => {
+  console.log(data.name)
+})
+.catch(error =>{
+  console.log(error);
+}));
+
+
+A good get 
+
+ console.log(fetch('https://pokeapi.co/api/v2/pokemon/ditto')
+.then(res=>{
+  if(!res.ok){
+    console.log("Problem It's broken");
+    return;
+  }
+  return res.json(); 
+}).then(data=>{
+  console.log(data.name);
+
+})
+.catch(error=>{
+  console.log(error);
+}));
+
+
+Basic Post 
+const newExpense = {
+    "expenseAmount": 5,
+    "expenseName": "Squash",
+    "expenseType": "Food",
+    "id": 1
+};
+
+
+fetch('http://localhost:8080/expense/create', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(newExpense)
+})
+.then(res => {
+  if (!res.ok) {
+    console.log("Problem: It's broken");
+    return;
+  }
+  return res.json(); 
+})
+.then(data => {
+  console.log('Success Data Sent', data);
+})
+.catch(error => {
+  console.log(error);
+});
